@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Meeting the Brief</a></li>
+            <li><a href="investigation.html">Investigation</a></li>
+            <li><a href="plan.html">Plan and Design</a></li>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="evaluation.html">Evaluation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <h1>4. Create</h1>
+
+        <h2>4.1 Milestones</h2>
+
+        <p>I developed my embedded system using a version-based approach, improving the system step by step.</p>
+
+        <table>
+            <tr>
+                <th>Version</th>
+                <th>Description</th>
+            </tr>
+            <tr>
+                <td><strong>Version 1</strong></td>
+                <td>I began by testing individual components. I first tested the soil moisture sensor by inserting it
+                    into dry and wet soil. The micro:bit displayed values of approximately 651 for dry soil and 835 for
+                    wet soil, confirming that the sensor worked correctly.</td>
+            </tr>
+            <tr>
+                <td><strong>Version 2</strong></td>
+                <td>Next, I tested the built-in temperature sensor on the micro:bit. Using a hairdryer, I increased the
+                    temperature from 25&deg;C to over 50&deg;C. When placed near a window, the temperature dropped to
+                    around 22&deg;C. This confirmed that the temperature sensor was responsive and accurate.</td>
+            </tr>
+            <tr>
+                <td><strong>Version 3</strong></td>
+                <td>I then tested the accelerometer by shaking the micro:bit. The values changed significantly depending
+                    on movement intensity, confirming that it could simulate environmental factors such as wind.</td>
+            </tr>
+            <tr>
+                <td><strong>Version 4</strong></td>
+                <td>I initially planned to include a flame sensor, but it did not function correctly due to
+                    compatibility and wiring issues. I also attempted to replace it with a humidity sensor, but it
+                    produced invalid values. Due to time constraints, I decided to proceed with three reliable sensors:
+                    moisture, temperature, and movement.</td>
+            </tr>
+            <tr>
+                <td><strong>Version 5</strong></td>
+                <td>I integrated the sensors with outputs, including LEDs, buzzer, and a servo motor. I faced challenges
+                    with wiring and power supply but resolved them through testing and adjustments.</td>
+            </tr>
+            <tr>
+                <td><strong>Version 6 (Final)</strong></td>
+                <td>I combined all inputs into a weighted fire risk model and implemented a fully automated system. The
+                    system continuously reads sensor data, calculates risk in real time, and responds using outputs such
+                    as servo movement, LED indicators, and sound alerts.</td>
+            </tr>
+        </table>
+
+        <p>This system models how real-world environmental monitoring systems assess wildfire risk using multiple sensor
+            inputs.</p>
+
+        <h2>4.2 Testing</h2>
+
+        <table>
+            <tr>
+                <th>Test</th>
+                <th>Moisture</th>
+                <th>Temp</th>
+                <th>Movement</th>
+                <th>Expected Risk</th>
+                <th>Actual Risk</th>
+                <th>Pass</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Wet</td>
+                <td>Low</td>
+                <td>Low</td>
+                <td>Low</td>
+                <td>Low</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Dry</td>
+                <td>High</td>
+                <td>High</td>
+                <td>High</td>
+                <td>High</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Wet</td>
+                <td>High</td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Yes</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Dry</td>
+                <td>Low</td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Medium</td>
+                <td>Yes</td>
+            </tr>
+        </table>
+
+        <p>During development, I used both unit testing and system testing.</p>
+
+        <p>In the early stages, I carried out unit testing by testing each sensor individually. For example, I tested
+            the soil moisture sensor by comparing values in dry and wet soil. I also tested the temperature sensor using
+            a hairdryer and the accelerometer by shaking the micro:bit.</p>
+
+        <p>After confirming that each component worked correctly, I carried out system testing by combining all inputs
+            and outputs. I tested different environmental scenarios, such as high temperature and dry soil, to observe
+            how the system responded.</p>
+
+        <p>The results showed that the system correctly identified low, medium, and high fire risk levels based on the
+            input conditions. This confirmed that the model and system logic were working as expected.</p>
+
+        <p>Testing also helped identify issues such as incorrect wiring, incorrect resistor placement, and browser
+            compatibility problems when collecting CSV data. These issues were resolved through debugging and further
+            testing.</p>
+
+        <h2>4.3 Problem</h2>
+
+        <p>One technical problem I encountered was that the servo motor stopped working correctly during development.
+        </p>
+
+        <p>Initially, the servo did not move at all. I checked the wiring, replaced batteries, and tested different
+            connections, but the problem persisted. After further investigation, I realised that the original MG90S
+            servo required a higher voltage than the micro:bit could provide.</p>
+
+        <p>To solve this, I ordered a different servo (SG90) which required lower power. However, when I tested the new
+            servo, it still did not work. I then tested different batteries and discovered that the original batteries
+            were not providing enough power. After replacing them, the servo started working correctly.</p>
+
+        <p>Later in the project, the servo stopped moving again. I suspected that glue had entered the mechanism while
+            attaching the arrow. I adjusted the wiring and changed the pin connection, which resolved the issue.</p>
+
+        <p>This problem taught me the importance of power requirements, correct components, and careful physical
+            assembly in embedded systems.</p>
+
+        <h2>4.4 Model / Algorithm</h2>
+
+        <p>The fire risk in my system is calculated using the following model:</p>
+
+        <p class="formula">risk = 0.4 &times; drynessScore + 0.35 &times; tempScore + 0.25 &times; windScore</p>
+
+        <p>This equation combines the three main environmental factors affecting fire risk: soil dryness, temperature,
+            and movement (wind).</p>
+
+        <h3>Explanation</h3>
+
+        <p>Each part of the model represents a different input:</p>
+        <ul>
+            <li><strong>Dryness Score:</strong> Calculated from the soil moisture sensor. Lower moisture results in
+                higher dryness, increasing fire risk.</li>
+            <li><strong>Temperature Score:</strong> Based on the built-in temperature sensor. Higher temperatures
+                increase fire risk.</li>
+            <li><strong>Wind Score:</strong> Based on accelerometer readings, representing movement or wind. Increased
+                movement raises fire risk.</li>
+        </ul>
+
+        <p>The weights (0.4, 0.35, 0.25) were chosen based on testing. Dryness has the highest impact, followed by
+            temperature and then movement. All values are scaled between 0 and 100, and the final risk value is clamped
+            within this range.</p>
+
+        <h3>Examples</h3>
+
+        <table>
+            <tr>
+                <th>Example</th>
+                <th>Dryness</th>
+                <th>Temperature</th>
+                <th>Wind</th>
+                <th>Calculation</th>
+                <th>Result</th>
+            </tr>
+            <tr>
+                <td>1 (High Risk)</td>
+                <td>90</td>
+                <td>80</td>
+                <td>70</td>
+                <td>36 + 28 + 17.5 = 81.5</td>
+                <td><strong>High Risk</strong></td>
+            </tr>
+            <tr>
+                <td>2 (Low Risk)</td>
+                <td>20</td>
+                <td>25</td>
+                <td>10</td>
+                <td>8 + 8.75 + 2.5 = 19.25</td>
+                <td><strong>Low Risk</strong></td>
+            </tr>
+        </table>
+
+        <p>These examples show that the system increases risk appropriately under more dangerous environmental
+            conditions.</p>
+
+        <p>To further validate my model, I used Python with a linear regression model to analyse the collected CSV data.
+            This allowed me to visualise relationships between temperature, moisture, movement, and risk using graphs
+            and correlation matrices.</p>
+
+        <p>The results showed that temperature and movement had a positive correlation with risk, while moisture had a
+            negative correlation, confirming that my model behaved realistically.</p>
+
+        <p>One limitation of this model is that it is based on a limited dataset collected during testing. The system
+            may not be fully accurate in extreme environmental conditions or outside the tested ranges.</p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

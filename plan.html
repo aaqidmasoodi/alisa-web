@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan and Design</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Meeting the Brief</a></li>
+            <li><a href="investigation.html">Investigation</a></li>
+            <li><a href="plan.html">Plan and Design</a></li>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="evaluation.html">Evaluation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <h1>3. Plan and Design</h1>
+
+        <h2>3.1 Design Objectives</h2>
+
+        <p>For this project, I wanted to show that a good and effective system can be created using a simple and
+            accessible device like the micro:bit. Many people around me chose to use Raspberry Pi Pico because it is
+            more powerful, but my goal was to prove that the micro:bit is still capable of producing a strong and
+            functional solution.</p>
+
+        <p>Another important objective was to make the system visually attractive and easy to understand. I wanted the
+            user to clearly see what the system is doing at all times. To achieve this, I decided to include outputs
+            such as LEDs, a buzzer, and a servo motor. This makes the system more interactive and engaging rather than
+            just displaying numbers.</p>
+
+        <p>I also aimed to improve the accuracy of the system by using multiple sensors. Based on my research, combining
+            data from different sources (such as temperature and moisture) leads to more reliable predictions.
+            Therefore, my system uses multiple inputs to model wildfire risk more effectively.</p>
+
+        <h2>3.2 Design Choices</h2>
+
+        <p>The final design I chose is a fire risk detection and modelling system using environmental conditions and a
+            proxy for wind.</p>
+
+        <p>I considered different options before deciding on this. One option was using a Raspberry Pi or Pico, which
+            would allow for more complex processing and more sensors. However, this would make the system more difficult
+            to build and program. Another option was using only a single sensor, which would make the project simpler
+            but less accurate.</p>
+
+        <p>I chose the micro:bit with multiple sensors because it provides a good balance between simplicity and
+            functionality. It is easy to program, accessible, and still powerful enough to process multiple inputs.</p>
+
+        <p>Additionally, I chose to include creative outputs such as a servo motor. Most systems I researched only used
+            basic outputs, so I wanted to make mine more original. This also improves usability because the user can
+            clearly see the risk level (low, medium, high) visually.</p>
+
+        <p>Overall, my design choice focuses on:</p>
+        <ul>
+            <li>Accessibility (micro:bit)</li>
+            <li>Accuracy (multiple sensors)</li>
+            <li>User experience (visual + sound outputs)</li>
+        </ul>
+
+        <h2>3.3 Stakeholders and End User Needs</h2>
+
+        <p>The main stakeholders of this project include both internal and external users.</p>
+
+        <table>
+            <tr>
+                <th>Stakeholder</th>
+                <th>Needs</th>
+            </tr>
+            <tr>
+                <td>Developer (me)</td>
+                <td>A system that works correctly and is easy to test and improve</td>
+            </tr>
+            <tr>
+                <td>Forest workers / emergency services</td>
+                <td>Early and accurate detection of wildfire risk</td>
+            </tr>
+            <tr>
+                <td>People living near forests</td>
+                <td>Safety and early warnings</td>
+            </tr>
+            <tr>
+                <td>Students / teachers</td>
+                <td>A system that is easy to understand and demonstrates learning</td>
+            </tr>
+        </table>
+
+        <p>The system is designed to be simple and clear so that users can quickly understand the level of risk. For
+            example, LEDs and sound alerts provide immediate feedback without needing technical knowledge.</p>
+
+        <h2>3.4 Technologies Used</h2>
+
+        <p>This project uses a combination of embedded hardware, sensors, actuators, and software tools to collect
+            environmental data, model wildfire risk, and provide feedback to the user. These technologies were chosen
+            based on availability, ease of use, and their ability to meet the requirements of the project.</p>
+
+        <table>
+            <tr>
+                <th>Technology</th>
+                <th>Description</th>
+                <th>Role in the Project</th>
+            </tr>
+            <tr>
+                <td>BBC micro:bit V2</td>
+                <td>A microcontroller with built-in sensors and I/O pins</td>
+                <td>Acts as the main embedded system controller, reads sensors, runs the fire risk algorithm, and
+                    controls outputs</td>
+            </tr>
+            <tr>
+                <td>Temperature sensor (micro:bit)</td>
+                <td>Measures ambient air temperature</td>
+                <td>Used to assess heat levels contributing to fire ignition risk</td>
+            </tr>
+            <tr>
+                <td>Soil moisture sensor</td>
+                <td>Analogue sensor measuring soil water content</td>
+                <td>Used to estimate vegetation dryness and drought conditions</td>
+            </tr>
+            <tr>
+                <td>Accelerometer (micro:bit)</td>
+                <td>Measures movement and vibration</td>
+                <td>Used as a proxy to model wind strength and potential fire spread</td>
+            </tr>
+            <tr>
+                <td>Flame sensor</td>
+                <td>Digital sensor detecting the presence of fire or flame</td>
+                <td>Provides immediate fire detection and emergency triggering</td>
+            </tr>
+            <tr>
+                <td>LEDs (Green, Yellow, Red)</td>
+                <td>Visual output indicators</td>
+                <td>Display live fire risk levels (low, medium, high)</td>
+            </tr>
+            <tr>
+                <td>Buzzer</td>
+                <td>Audible output device</td>
+                <td>Sounds an alarm during high or extreme fire risk</td>
+            </tr>
+            <tr>
+                <td>Servo motor</td>
+                <td>Motor capable of controlled movement</td>
+                <td>Simulates an automated response such as fire suppression</td>
+            </tr>
+            <tr>
+                <td>Micro:bit battery pack</td>
+                <td>Portable power supply</td>
+                <td>Allows the system to operate independently of a computer</td>
+            </tr>
+            <tr>
+                <td>Crocodile clips / connector board</td>
+                <td>Wiring and connection hardware</td>
+                <td>Connect sensors and outputs to the micro:bit</td>
+            </tr>
+            <tr>
+                <td>MakeCode</td>
+                <td>Block-based programming environment</td>
+                <td>Used to program the embedded system logic and sensor control</td>
+            </tr>
+            <tr>
+                <td>Laptop / PC</td>
+                <td>External computing device</td>
+                <td>Receives data from the micro:bit and runs the computer-based model</td>
+            </tr>
+            <tr>
+                <td>CSV file format</td>
+                <td>Text-based data storage format</td>
+                <td>Stores collected sensor data for analysis and modelling</td>
+            </tr>
+            <tr>
+                <td>Spreadsheet or Python software</td>
+                <td>Data analysis tools</td>
+                <td>Used to graph data and run &ldquo;what-if&rdquo; fire risk scenarios</td>
+            </tr>
+        </table>
+
+        <h2>3.5 System Architecture / Flowchart</h2>
+
+        <p>For this project, I created a high-level system design showing how all components work together.</p>
+
+        <div class="flowchart-container">
+            <img src="data/flowchart.png" alt="System Flowchart" class="flowchart-img">
+        </div>
+
+        <p>The system works as follows:</p>
+        <ol>
+            <li>Sensors (temperature, moisture, accelerometer) collect environmental data</li>
+            <li>The micro:bit processes this data using a fire risk model</li>
+            <li>The system calculates a risk level (low, medium, high)</li>
+            <li>Outputs are triggered:
+                <ul>
+                    <li>LEDs show risk level visually</li>
+                    <li>Buzzer sounds if risk is high</li>
+                    <li>Servo moves to indicate risk level</li>
+                </ul>
+            </li>
+            <li>Data can be sent to a computer and stored in a CSV file for further analysis</li>
+        </ol>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

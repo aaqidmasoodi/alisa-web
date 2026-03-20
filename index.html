@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting the Brief</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Meeting the Brief</a></li>
+            <li><a href="investigation.html">Investigation</a></li>
+            <li><a href="plan.html">Plan and Design</a></li>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="evaluation.html">Evaluation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <h1>Embedded Wildfire Risk Detection and Monitoring System</h1>
+
+        <div class="video-container">
+            <video controls>
+                <source src="data/main-video.MP4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <h2>Section 1: Meeting the Brief</h2>
+
+        <table>
+            <tr>
+                <th>Requirement</th>
+                <th>Details</th>
+            </tr>
+            <tr>
+                <td><strong>BR1: Embedded System Design</strong></td>
+                <td>
+                    I created a fully automated embedded system using a BBC micro:bit. Once the system is started using button A, it continuously reads data from multiple sensors and responds automatically without further user input.
+                    <br><br>
+                    <strong>Inputs:</strong>
+                    <ul>
+                        <li>Analogue input: Soil moisture sensor</li>
+                        <li>Digital inputs: Temperature sensor and accelerometer (movement)</li>
+                    </ul>
+                    <strong>Outputs:</strong>
+                    <ul>
+                        <li>Servo motor (indicates fire risk level)</li>
+                        <li>Buzzer (warning sound at high risk)</li>
+                        <li>LEDs (visual indication of risk level)</li>
+                    </ul>
+                    This meets the requirement as the system uses both analogue and digital inputs and produces automated outputs.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BR2: Data Collection and Validation</strong></td>
+                <td>
+                    The system collects data from all sensors and ensures that the values are within expected ranges.
+                    <br><br>
+                    For example:
+                    <ul>
+                        <li>Moisture values are checked to ensure they are within a realistic range</li>
+                        <li>Temperature values are monitored to avoid incorrect spikes</li>
+                        <li>Movement values are interpreted based on intensity</li>
+                    </ul>
+                    The collected data is then sent to a CSV file using the computer connection, allowing it to be stored and used later.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>BR3: Process Simulation / Analysis</strong></td>
+                <td>
+                    I created a model that combines the sensor inputs to calculate fire risk.
+                    <br><br>
+                    The system:
+                    <ul>
+                        <li>Processes moisture, temperature, and movement</li>
+                        <li>Converts them into scores</li>
+                        <li>Combines them using a weighted formula</li>
+                    </ul>
+                    This allows the system to simulate how environmental conditions affect wildfire risk.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>AR1: Disaster Risk Modelling</strong></td>
+                <td>
+                    I developed a fire risk model using the following formula:
+                    <br><br>
+                    <span class="formula">risk = 0.4 &times; dryness + 0.35 &times; temperature + 0.25 &times; movement</span>
+                    <br><br>
+                    This model reflects real-world wildfire conditions:
+                    <ul>
+                        <li>Dry environments increase fire risk</li>
+                        <li>High temperatures increase ignition likelihood</li>
+                        <li>Wind (movement) increases fire spread</li>
+                    </ul>
+                    This demonstrates a realistic disaster risk model.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>AR2: What-if Simulations</strong></td>
+                <td>
+                    I used Python to analyse the collected data and test different scenarios.
+                    <br><br>
+                    For example:
+                    <ul>
+                        <li>What happens if temperature increases while moisture decreases?</li>
+                        <li>What happens if movement (wind) increases?</li>
+                    </ul>
+                    These simulations allowed me to observe how different conditions affect fire risk and validate my model.
+                </td>
+            </tr>
+            <tr>
+                <td><strong>AR3: Adaptive System</strong></td>
+                <td>
+                    The system is adaptive because it automatically changes its behaviour based on sensor input.
+                    <br><br>
+                    For example:
+                    <ul>
+                        <li>Low risk &rarr; minimal output</li>
+                        <li>Medium risk &rarr; servo moves partially</li>
+                        <li>High risk &rarr; servo moves fully and buzzer activates</li>
+                    </ul>
+                </td>
+            </tr>
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* ===== Global Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+}
+
+/* ===== Navigation Bar ===== */
+nav {
+    background-color: #2c3e50;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+nav ul li {
+    margin: 0;
+}
+
+nav ul li a {
+    display: block;
+    color: #ecf0f1;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    background-color: #1a252f;
+}
+
+/* ===== Page Container ===== */
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px 60px 20px;
+}
+
+/* ===== Page Title ===== */
+h1 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 30px 0 12px 0;
+    color: #2c3e50;
+    border-bottom: 2px solid #2c3e50;
+    padding-bottom: 4px;
+}
+
+h3 {
+    font-size: 17px;
+    margin: 20px 0 8px 0;
+    color: #34495e;
+}
+
+/* ===== Paragraphs & Text ===== */
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+/* ===== Video ===== */
+.video-container {
+    text-align: center;
+    margin: 20px 0 30px 0;
+}
+
+.video-container video {
+    max-width: 100%;
+    width: 720px;
+    border: 1px solid #ccc;
+}
+
+/* ===== Tables ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 14px;
+}
+
+th,
+td {
+    border: 1px solid #bbb;
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* ===== Lists ===== */
+ul,
+ol {
+    margin: 8px 0 12px 24px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+/* ===== Code / Formula ===== */
+.formula {
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    padding: 10px 16px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+    margin: 12px 0;
+    display: inline-block;
+}
+
+/* ===== References list ===== */
+.references-list {
+    word-break: break-all;
+}
+
+.references-list li {
+    margin-bottom: 6px;
+}
+
+.references-list a {
+    color: #2980b9;
+    text-decoration: none;
+}
+
+.references-list a:hover {
+    text-decoration: underline;
+}
+
+/* ===== Word Count Table ===== */
+.word-count-table {
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.word-count-table th {
+    text-align: center;
+}
+
+.word-count-table td:last-child {
+    text-align: center;
+}
+
+/* ===== Images ===== */
+.flowchart-container {
+    text-align: center;
+    margin: 24px 0;
+}
+
+.flowchart-img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+    nav ul {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    nav ul li a {
+        text-align: center;
+        padding: 12px;
+    }
+
+    .container {
+        padding: 0 12px 40px 12px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th,
+    td {
+        padding: 6px 8px;
+    }
+}

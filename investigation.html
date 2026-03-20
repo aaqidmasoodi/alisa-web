@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Meeting the Brief</a></li>
+            <li><a href="investigation.html">Investigation</a></li>
+            <li><a href="plan.html">Plan and Design</a></li>
+            <li><a href="create.html">Create</a></li>
+            <li><a href="evaluation.html">Evaluation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <h1>2. Investigation</h1>
+
+        <h2>2.1 Research on Existing Systems</h2>
+
+        <p>Forests are essential ecosystems that support biodiversity and help regulate the environment. However, they
+            are at risk from disasters such as wildfires, droughts, and storms, which can cause significant
+            environmental damage.</p>
+
+        <div class="flowchart-container">
+            <img src="data/investigation/forest%20fire.png" alt="Forest Fire" class="flowchart-img">
+        </div>
+
+        <p>I researched three existing forest monitoring and fire detection systems.</p>
+
+        <table>
+            <tr>
+                <th>System</th>
+                <th>Description</th>
+                <th>Strengths</th>
+                <th>Limitations</th>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Micro:bit Weather Station</strong><br>
+                    <img src="data/investigation/microbit%20weather%20station.png" alt="Micro:bit Weather Station"
+                        style="max-width: 150px; margin-top: 10px; border-radius: 4px;">
+                </td>
+                <td>Uses sensors such as temperature, light, and accelerometer to collect environmental data. Uses radio
+                    communication between two Micro:bits.</td>
+                <td>Simple, affordable, and easy to understand</td>
+                <td>Mainly designed for learning rather than real forest monitoring</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Dryad Forest Fire Detection</strong><br>
+                    <img src="data/investigation/dryad%20forest%20fire.png" alt="Dryad System"
+                        style="max-width: 150px; margin-top: 10px; border-radius: 4px;">
+                </td>
+                <td>Uses sensors placed on trees to measure temperature, humidity, and air conditions. Creates a climate
+                    map and uses wireless communication and AI.</td>
+                <td>Highly effective at detecting fires early</td>
+                <td>Complex and expensive</td>
+            </tr>
+            <tr>
+                <td>
+                    <strong>Wireless Sensor Node System</strong><br>
+                    <img src="data/investigation/wireless%20sensor%20node.png" alt="Wireless Sensor Node System"
+                        style="max-width: 150px; margin-top: 10px; border-radius: 4px;">
+                </td>
+                <td>Uses multiple sensors such as temperature, humidity, gas, soil moisture, and cameras to monitor
+                    forests.</td>
+                <td>Provides detailed analysis</td>
+                <td>Difficult to build and maintain</td>
+            </tr>
+        </table>
+
+        <h3>Key Findings from Comparison</h3>
+        <ul>
+            <li>Most systems use multiple sensors.</li>
+            <li>More advanced systems use AI and wireless networks.</li>
+            <li>Simpler systems are easier to build but less powerful.</li>
+        </ul>
+
+        <div class="flowchart-container">
+            <img src="data/investigation/mind%20map%20of%20ideas.png" alt="Mind Map of Ideas" class="flowchart-img">
+        </div>
+
+        <h2>2.2 Academic Research</h2>
+
+        <p>I also researched academic studies using Google Scholar.</p>
+
+        <table>
+            <tr>
+                <th>Researcher</th>
+                <th>Finding</th>
+                <th>Influence on My Design</th>
+            </tr>
+            <tr>
+                <td>Lloret et al.</td>
+                <td>Combining multiple sensors improves fire detection accuracy and reduces false alarms.</td>
+                <td>Influenced my decision to use more than one sensor.</td>
+            </tr>
+            <tr>
+                <td>Tsetsos et al.</td>
+                <td>Environmental factors such as temperature and moisture strongly affect how fires start and spread.
+                </td>
+                <td>Confirmed that these variables are important to include.</td>
+            </tr>
+            <tr>
+                <td>General research</td>
+                <td>Wind plays a key role in spreading wildfires.</td>
+                <td>Influenced my decision to include movement (using the accelerometer) in my model.</td>
+            </tr>
+        </table>
+
+        <h2>2.3 How Research Influenced My Design</h2>
+
+        <p>From my research, I learned that most effective systems rely on environmental data and multiple sensors to
+            improve accuracy. However, more advanced systems are complex and expensive, which would not be suitable for
+            a small-scale project.</p>
+
+        <p>Because of this, I decided to design a simplified wildfire risk model that focuses on key variables rather
+            than trying to replicate a full professional system.</p>
+
+        <p>I decided to model wildfire risk because it is strongly influenced by measurable environmental conditions
+            such as temperature, dryness, and wind. This makes it suitable for an embedded system.</p>
+
+        <h3>The three variables I chose:</h3>
+        <ul>
+            <li><strong>Temperature</strong> &rarr; higher temperature increases fire risk</li>
+            <li><strong>Moisture</strong> &rarr; dry conditions increase fire risk</li>
+            <li><strong>Movement (wind)</strong> &rarr; wind helps fire spread</li>
+        </ul>
+
+        <p>These were chosen because they are supported by both existing systems and academic research.</p>
+
+        <p>I chose to model wildfire risk due to both real-world relevance and personal experience. While in Turkey
+            during the 2022 wildfires, I observed the impact of forest fires, including environmental damage and
+            disruption. This highlighted the importance of early detection systems and influenced my decision to design
+            a wildfire risk monitoring system.</p>
+
+        <div class="flowchart-container">
+            <img src="data/investigation/turkey%20blaze.png" alt="Turkey Blaze" class="flowchart-img">
+        </div>
+
+        <h2>2.4 System Design Decisions</h2>
+
+        <p>Based on my research, I also decided that my system will:</p>
+        <ul>
+            <li>Use multiple sensors for better accuracy</li>
+            <li>Include outputs such as a buzzer and LED for alerts</li>
+            <li>Use a servo motor to visually display risk levels (low, medium, high)</li>
+        </ul>
+
+        <p>The servo was not used in the systems I researched, but I decided to include it to make my project more
+            interactive and creative.</p>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
